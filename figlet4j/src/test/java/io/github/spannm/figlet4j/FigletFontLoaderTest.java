@@ -14,6 +14,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -21,6 +23,9 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermissions;
+import java.util.Arrays;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 /**
  * Unit tests for {@link FigletFontLoader}.
@@ -517,6 +522,98 @@ final class FigletFontLoaderTest {
 
         assertThat(font.getHeight()).isEqualTo(height);
         assertThat(font.getBaseline()).isEqualTo(baseline);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"flf2a", "tlf2a"})
+    void loadFromStream_zippedFont_parsesLikeUnzippedFont(String signature) throws IOException {
+        String s = signature + "$ 1 0 10 0 1\nUTF-8 comment: α\n" + "α@@\n".repeat(102);
+
+        FigletFont font = FigletFontLoader.loadFromStream("ZippedFont", new ByteArrayInputStream(zip(s.getBytes(UTF_8))));
+
+        assertThat(font.getName()).isEqualTo("ZippedFont");
+        assertThat(font.getHeight()).isEqualTo(1);
+        assertThat(font.getComment()).containsExactly("UTF-8 comment: α");
+        assertThat(new String(font.getCharacter('A')[0])).isEqualTo("α");
+    }
+
+    @Test
+    void loadFromStream_zippedIso88591Font_fallsBackToIso88591() throws IOException {
+        byte[] content = ("flf2a$ 1 0 10 0 1\nä\n" + " @@\n".repeat(102)).getBytes(ISO_8859_1);
+
+        FigletFont font = FigletFontLoader.loadFromStream("ZippedIso", new ByteArrayInputStream(zip(content)));
+
+        assertThat(font.getComment()).containsExactly("ä");
+    }
+
+    @Test
+    void loadFromStream_zipWithSeveralFiles_readsFirstOnly() throws IOException {
+        byte[] first = buildMinimalHeaderWithRequiredGlyphs(1).toString().getBytes(ISO_8859_1);
+        byte[] second = buildMinimalHeaderWithRequiredGlyphs(2).toString().getBytes(ISO_8859_1);
+
+        FigletFont font = FigletFontLoader.loadFromStream("Several", new ByteArrayInputStream(zip(first, second)));
+
+        assertThat(font.getHeight()).isEqualTo(1);
+    }
+
+    @Test
+    void loadFromFile_zippedFont_derivesNameFromFileName(@TempDir Path tmp) throws IOException {
+        Path file = tmp.resolve("myfont.flf");
+        Files.write(file, zip(buildMinimalHeaderWithRequiredGlyphs(1).toString().getBytes(ISO_8859_1)));
+
+        FigletFont font = FigletFontLoader.loadFromFile(file);
+
+        assertThat(font.getName()).isEqualTo("myfont");
+    }
+
+    @Test
+    void loadFromStream_zipWithEmptyFile_throwsFigletException() throws IOException {
+        InputStream is = new ByteArrayInputStream(zip(new byte[0]));
+
+        assertThatThrownBy(() -> FigletFontLoader.loadFromStream("EmptyEntry", is))
+            .isInstanceOf(FigletException.class)
+            .hasMessage("Font file is empty: EmptyEntry");
+    }
+
+    @Test
+    void loadFromStream_zipWithoutFiles_throwsFigletException() throws IOException {
+        InputStream is = new ByteArrayInputStream(zip());
+
+        assertThatThrownBy(() -> FigletFontLoader.loadFromStream("EmptyZip", is))
+            .isInstanceOf(FigletException.class)
+            .hasMessageContaining("signature");
+    }
+
+    // cut off within the file header and within the compressed data
+    @ParameterizedTest
+    @ValueSource(ints = {4, 60})
+    void loadFromStream_truncatedZip_throwsFigletException(int length) throws IOException {
+        byte[] zipped = zip(buildMinimalHeaderWithRequiredGlyphs(1).toString().getBytes(ISO_8859_1));
+        InputStream is = new ByteArrayInputStream(Arrays.copyOf(zipped, length));
+
+        assertThatThrownBy(() -> FigletFontLoader.loadFromStream("Truncated", is))
+            .isInstanceOf(FigletException.class)
+            .hasMessage("Failed to read zipped font: Truncated")
+            .hasCauseInstanceOf(IOException.class);
+    }
+
+    /**
+     * Builds a ZIP archive with one file per content. The file names contain
+     * an umlaut in ISO-8859-1, which is not valid UTF-8.
+     *
+     * @param contents contents of the files
+     * @return the bytes of the archive
+     */
+    private static byte[] zip(byte[]... contents) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try (ZipOutputStream zos = new ZipOutputStream(out, ISO_8859_1)) {
+            for (int i = 0; i < contents.length; i++) {
+                zos.putNextEntry(new ZipEntry(String.format("größe%d.txt", i)));
+                zos.write(contents[i]);
+                zos.closeEntry();
+            }
+        }
+        return out.toByteArray();
     }
 
     /**

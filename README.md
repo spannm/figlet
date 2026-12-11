@@ -277,6 +277,8 @@ mvn io.github.spannm:figlet-maven-plugin:list-fonts -Dfiglet.sample=true
 
 A sample that misses characters is followed by a note naming them. With `-Dfiglet.strict=true -Dfiglet.sampleText=...`, only the fonts that can render the text completely are listed.
 
+Fonts compressed as a ZIP archive, as the FIGfont specification allows, are read like any other font. They keep the extension `.flf` or `.tlf`.
+
 In a project that declares the plugin in its POM, the short form `mvn figlet:list-fonts` works as well. Elsewhere Maven cannot resolve the `figlet` prefix, unless `io.github.spannm` is added to the `<pluginGroups>` in your `settings.xml`.
 
 > Font files retain their original licenses, see the `LICENSE.txt` in each `figlet-fonts-*` module for details.

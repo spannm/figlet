@@ -4,6 +4,7 @@ import static java.nio.charset.StandardCharsets.ISO_8859_1;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.requireNonNull;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.System.Logger;
@@ -17,10 +18,13 @@ import java.nio.charset.CodingErrorAction;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.zip.ZipException;
+import java.util.zip.ZipInputStream;
 
 /**
  * Parses FIGfont ({@code .flf}) and TOIlet font ({@code .tlf}) files into {@link FigletFont} instances.
@@ -44,6 +48,9 @@ import java.util.stream.Collectors;
  * the last row of the character. As in the original FIGlet, the end mark is
  * taken from each row itself: trailing whitespace is ignored, and every trailing
  * repetition of the last character is stripped.
+ * <p>
+ * As the FIGfont specification allows, a font may be compressed as a ZIP archive
+ * that keeps the extension of the font. Only the first file in the archive is read.
  *
  * @since 1.0.0
  */
@@ -56,6 +63,9 @@ public final class FigletFontLoader {
 
     /** Required magic signature at the start of every {@code .tlf} file. */
     public static final String  MAGIC_TLF = "tlf2a";
+
+    /** Signature at the start of a font that is compressed as a ZIP archive. */
+    private static final byte[] MAGIC_ZIP = {'P', 'K', 3, 4};
 
     /**
      * Standard ASCII code points that every FIGfont must define (32–126),
@@ -169,7 +179,7 @@ public final class FigletFontLoader {
      * @throws FigletException if the content is not a valid font
      */
     private static FigletFont parse(String fontName, InputStream is) {
-        List<String> lines = readLines(is);
+        List<String> lines = readLines(fontName, is);
         if (lines.isEmpty()) {
             throw new FigletException(String.format("Font file is empty: %s", fontName));
         }
@@ -333,18 +343,23 @@ public final class FigletFontLoader {
      *
      * <p>
      * Decodes bytes into text using UTF-8 encoding with a fallback to ISO-8859-1
-     * if malformed or invalid byte sequences are encountered.
+     * if malformed or invalid byte sequences are encountered. A ZIP-compressed
+     * font is decompressed first.
      *
-     * @param is input stream to read lines from
+     * @param fontName font name, used in error messages
+     * @param is       input stream to read lines from
      * @return list of lines read from the stream
      * @throws FigletException if an I/O error occurs while reading the stream
      */
-    private static List<String> readLines(InputStream is) {
+    private static List<String> readLines(String fontName, InputStream is) {
         byte[] bytes;
         try {
             bytes = is.readAllBytes();
         } catch (IOException ex) {
             throw new FigletException("Failed to read font stream", ex);
+        }
+        if (isZipped(bytes)) {
+            bytes = unzip(fontName, bytes);
         }
 
         // try strict utf-8 decoding first
@@ -360,6 +375,38 @@ public final class FigletFontLoader {
             LOGGER.log(Level.DEBUG, "Font stream is not valid UTF-8, falling back to ISO-8859-1");
             String content = new String(bytes, ISO_8859_1);
             return content.lines().collect(Collectors.toCollection(ArrayList::new));
+        }
+    }
+
+    /**
+     * Checks whether the content of a font file is a ZIP archive, regardless of the file extension.
+     *
+     * @param bytes content of the font file
+     * @return {@code true} if the content starts with the ZIP signature
+     */
+    private static boolean isZipped(byte[] bytes) {
+        return bytes.length >= MAGIC_ZIP.length
+            && Arrays.equals(bytes, 0, MAGIC_ZIP.length, MAGIC_ZIP, 0, MAGIC_ZIP.length);
+    }
+
+    /**
+     * Decompresses a zipped font. Only the first file in the archive counts, its name does not matter.
+     *
+     * @param fontName font name, used in error messages
+     * @param bytes    content of the ZIP archive
+     * @return the decompressed content of the first file
+     * @throws FigletException if the archive cannot be read
+     */
+    private static byte[] unzip(String fontName, byte[] bytes) {
+        LOGGER.log(Level.DEBUG, "Font {0} is ZIP-compressed", fontName);
+        // ISO-8859-1 accepts any file name, the default UTF-8 rejects umlauts written by old DOS tools
+        try (ZipInputStream zis = new ZipInputStream(new ByteArrayInputStream(bytes), ISO_8859_1)) {
+            if (zis.getNextEntry() == null) {
+                throw new ZipException("Archive contains no file");
+            }
+            return zis.readAllBytes();
+        } catch (IOException ex) {
+            throw new FigletException(String.format("Failed to read zipped font: %s", fontName), ex);
         }
     }
 
