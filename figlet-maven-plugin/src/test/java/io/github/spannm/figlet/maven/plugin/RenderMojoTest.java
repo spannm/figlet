@@ -61,6 +61,21 @@ final class RenderMojoTest extends AbstractFigletMojoTestBase {
             .anyMatch(s -> !s.isBlank());
     }
 
+    // these fonts of figlet-fonts-xero are ZIP-compressed
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "ascii9", "ascii12", "bigascii9", "bigascii12", "bigmono9", "bigmono12",
+        "mono9", "mono12", "smascii9", "smascii12", "smmono9", "smmono12"
+    })
+    void execute_zippedFont_rendersText(String fontName) throws Exception {
+        setField(mojo, "parmFont", fontName);
+        setField(mojo, "parmStrict", true);
+        setField(mojo, "parmContent", "Hi");
+        mojo.execute();
+
+        assertThat(log.infoMessages).anyMatch(s -> !s.isBlank());
+    }
+
     @Test
     void execute_multiLineViaLineBreakTag() throws Exception {
         setField(mojo, "parmContent", "Hello<lineBreak/>World");

@@ -17,33 +17,12 @@
     <build>
         <resources>
             <!-- Upstream submodule content, kept 1:1 with xero/figlet-fonts.
-                 The excluded *.tlf files are corrupted upstream (ZIP data instead of
-                 plain-text TOIlet fonts); corrected copies are supplied by the
-                 resources-patched resource below and override them here. -->
+                 Some of the *.tlf files are ZIP-compressed, as the FIGfont specification
+                 allows. They are bundled as they are, figlet4j decompresses them. -->
             <resource>
                 <directory>src/main/resources</directory>
                 <includes>
                     <include>fonts/**/*.flf</include>
-                    <include>fonts/**/*.tlf</include>
-                </includes>
-                <excludes>
-                    <exclude>fonts/ascii12.tlf</exclude>
-                    <exclude>fonts/ascii9.tlf</exclude>
-                    <exclude>fonts/bigascii12.tlf</exclude>
-                    <exclude>fonts/bigascii9.tlf</exclude>
-                    <exclude>fonts/bigmono12.tlf</exclude>
-                    <exclude>fonts/bigmono9.tlf</exclude>
-                    <exclude>fonts/mono12.tlf</exclude>
-                    <exclude>fonts/mono9.tlf</exclude>
-                    <exclude>fonts/smascii12.tlf</exclude>
-                    <exclude>fonts/smascii9.tlf</exclude>
-                    <exclude>fonts/smmono12.tlf</exclude>
-                    <exclude>fonts/smmono9.tlf</exclude>
-                </excludes>
-            </resource>
-            <resource>
-                <directory>src/main/resources-patched</directory>
-                <includes>
                     <include>fonts/**/*.tlf</include>
                 </includes>
             </resource>
@@ -78,8 +57,8 @@
     </build>
 
     <profiles>
-        <!-- The release plugin checks out the release tag without git submodules, which left
-             all but the patched fonts out of the release. Fetch the submodule whenever it is missing. -->
+        <!-- The release plugin checks out the release tag without git submodules, which would
+             leave the fonts out of the release. Fetch the submodule whenever it is missing. -->
         <profile>
             <id>init-font-submodule</id>
             <activation>
