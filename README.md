@@ -171,6 +171,8 @@ String mixed = new FigletMarkupRenderer(FigletFontRegistry::loadFont)
 
 The [markup DSL](#-markup-dsl) is described below.
 
+Fonts compressed as a ZIP archive, as the FIGfont specification allows, are read like any other font. They keep the extension `.flf` or `.tlf`.
+
 ## <picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/target-dark.svg"><img src=".github/icons/target.svg" height="20" alt=""></picture> Goals
 
 | Goal                | Default phase | Description                                  |
@@ -190,7 +192,7 @@ The [markup DSL](#-markup-dsl) is described below.
 |---------------------|----------------------------|-------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
 | `content`           | `figlet.content`           | _(project name as banner, version below)_ | Content to render; supports `${...}` property placeholders and the [markup DSL](#-markup-dsl) to mix multiple fonts with plain text |
 | `font`              | `figlet.font`              | `standard`                                | Name of a built-in font (see `figlet:list-fonts`)                                                                                   |
-| `fontFile`          | `figlet.fontFile`          | _(none)_                                  | Path to an external `.flf` or `.tlf` file; takes precedence over `font` when both are set                                          |
+| `fontFile`          | `figlet.fontFile`          | _(none)_                                  | Path to an external `.flf` or `.tlf` file, plain or ZIP-compressed; takes precedence over `font` when both are set                  |
 | `width`             | `figlet.width`             | `72`                                      | Max output width; long lines wrap at word boundaries                                                                                |
 | `strict`            | `figlet.strict`            | `true`                                    | Fail if the content contains characters not supported by the font, or a `${...}` placeholder cannot be resolved. If `false`, both are logged as warnings |
 | `target`            | `figlet.target`            | `info`                                    | Where to write the banner: `info`, `debug`, `stdout`, or `stderr`                                                                  |
@@ -276,8 +278,6 @@ mvn io.github.spannm:figlet-maven-plugin:list-fonts -Dfiglet.sample=true
 ```
 
 A sample that misses characters is followed by a note naming them. With `-Dfiglet.strict=true -Dfiglet.sampleText=...`, only the fonts that can render the text completely are listed.
-
-Fonts compressed as a ZIP archive, as the FIGfont specification allows, are read like any other font. They keep the extension `.flf` or `.tlf`.
 
 In a project that declares the plugin in its POM, the short form `mvn figlet:list-fonts` works as well. Elsewhere Maven cannot resolve the `figlet` prefix, unless `io.github.spannm` is added to the `<pluginGroups>` in your `settings.xml`.
 
