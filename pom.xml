@@ -87,7 +87,7 @@
         <!-- Plugin versions (alphabetically) -->
         <dep.plugin.central-publishing.version>0.12.0</dep.plugin.central-publishing.version>
         <dep.plugin.checkstyle.version>3.6.0</dep.plugin.checkstyle.version>
-        <dep.plugin.error-prone.version>2.53.0</dep.plugin.error-prone.version>
+        <dep.plugin.error-prone.version>2.54.0</dep.plugin.error-prone.version>
         <dep.plugin.exec.version>3.8.0</dep.plugin.exec.version>
         <dep.plugin.jacoco.version>0.8.16</dep.plugin.jacoco.version>
         <dep.plugin.maven-compiler.version>3.16.0</dep.plugin.maven-compiler.version>
@@ -101,7 +101,7 @@
         <dep.plugin.maven-plugin-plugin.version>3.16.0</dep.plugin.maven-plugin-plugin.version>
         <dep.plugin.maven-release.version>3.3.1</dep.plugin.maven-release.version>
         <dep.plugin.maven-resources.version>3.5.0</dep.plugin.maven-resources.version>
-        <dep.plugin.maven-source.version>3.4.0</dep.plugin.maven-source.version>
+        <dep.plugin.maven-source.version>3.5.0</dep.plugin.maven-source.version>
         <dep.plugin.maven-surefire.version>3.7.0</dep.plugin.maven-surefire.version>
         <dep.plugin.sonar.version>5.9.0.7382</dep.plugin.sonar.version>
         <dep.plugin.sortpom.version>4.0.0</dep.plugin.sortpom.version>

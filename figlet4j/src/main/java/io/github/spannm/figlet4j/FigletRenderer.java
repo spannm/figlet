@@ -225,7 +225,7 @@ public final class FigletRenderer {
      * accumulated into word tokens.
      *
      * @param line one logical input line (no {@code \n})
-     * @return ordered list of word and space tokens; never {@code null}
+     * @return ordered, immutable list of word and space tokens; never {@code null}
      */
     private static List<String> splitIntoWords(String line) {
         if (line == null || line.isEmpty()) {
@@ -247,7 +247,7 @@ public final class FigletRenderer {
         if (word.length() > 0) {
             tokens.add(word.toString());
         }
-        return tokens;
+        return List.copyOf(tokens);
     }
 
     /**
