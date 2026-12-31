@@ -46,7 +46,7 @@ final class ListFontsMojoTest extends AbstractFigletMojoTestBase {
     @BeforeEach
     void setUp() {
         mojo = new ListFontsMojo();
-        log  = installCapturingLog(mojo);
+        log = installCapturingLog(mojo);
         // sensible default width so rendering does not wrap unexpectedly
         setField(mojo, "parmWidth", 200);
     }
@@ -128,7 +128,7 @@ final class ListFontsMojoTest extends AbstractFigletMojoTestBase {
     @Test
     void sampleTrue_blankSampleText_fallsBackToRandomText() throws Exception {
         setField(mojo, "parmPrintSample", true);
-        setField(mojo, "parmSampleText",  "   ");  // blank — must fall back to a random default
+        setField(mojo, "parmSampleText", "   ");  // blank — must fall back to a random default
         mojo.execute();
 
         long nonTrivialLines = log.infoMessages.stream()
@@ -140,7 +140,7 @@ final class ListFontsMojoTest extends AbstractFigletMojoTestBase {
     @Test
     void sampleTrue_customSampleText_rendersText() throws Exception {
         setField(mojo, "parmPrintSample", true);
-        setField(mojo, "parmSampleText",  "Hi");
+        setField(mojo, "parmSampleText", "Hi");
         mojo.execute();
 
         long nonTrivialLines = log.infoMessages.stream()
@@ -152,7 +152,7 @@ final class ListFontsMojoTest extends AbstractFigletMojoTestBase {
     @Test
     void sampleTrue_fontLacksCharacters_notesThemBelowSample() throws Exception {
         setField(mojo, "parmPrintSample", true);
-        setField(mojo, "parmSampleText",  "a\u00f6\u20ac");
+        setField(mojo, "parmSampleText", "a\u00f6\u20ac");
         mojo.execute();
 
         // standard renders the umlaut but not the euro sign
@@ -161,7 +161,7 @@ final class ListFontsMojoTest extends AbstractFigletMojoTestBase {
 
     @Test
     void strictTrue_sampleText_listsOnlyFontsThatCanRenderIt() throws Exception {
-        setField(mojo, "parmStrict",     true);
+        setField(mojo, "parmStrict", true);
         // DANC4 has umlauts but no space
         setField(mojo, "parmSampleText", "Gr\u00f6\u00dfe 1");
         mojo.execute();
@@ -183,9 +183,9 @@ final class ListFontsMojoTest extends AbstractFigletMojoTestBase {
 
     @Test
     void metadataAndSample_fontNameAppearsExactlyOnce() throws Exception {
-        setField(mojo, "parmMetadata",    true);
+        setField(mojo, "parmMetadata", true);
         setField(mojo, "parmPrintSample", true);
-        setField(mojo, "parmSampleText",  "X");
+        setField(mojo, "parmSampleText", "X");
         mojo.execute();
 
         // count lines that start with "  standard" (two leading spaces = font name prefix)
@@ -317,13 +317,13 @@ final class ListFontsMojoTest extends AbstractFigletMojoTestBase {
     private static String buildMinimalFlf(int height, int commentLines) {
         StringBuilder sb = new StringBuilder();
         sb.append("flf2a$ ").append(height).append(" ").append(height)
-          .append(" 2 0 ").append(commentLines).append('\n');
+            .append(" 2 0 ").append(commentLines).append('\n');
         for (int i = 0; i < commentLines; i++) {
             sb.append("comment\n");
         }
         for (int i = 0; i < 102; i++) {
             sb.append(" @\n".repeat(Math.max(0, height - 1)))
-              .append(" @@\n");
+                .append(" @@\n");
         }
         return sb.toString();
     }

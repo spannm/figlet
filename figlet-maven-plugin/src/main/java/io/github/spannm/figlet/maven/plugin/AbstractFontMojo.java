@@ -34,14 +34,14 @@ abstract class AbstractFontMojo extends AbstractFigletMojo {
      * Use the {@code figlet:list-fonts} goal to see all available built-in fonts.
      */
     @Parameter(property = "figlet.font", defaultValue = DEFAULT_FONT, alias = "font")
-    private String  parmFont;
+    private String parmFont;
 
     /**
      * Path to an external {@code .flf} font file on the file system.<br>
      * Takes precedence over {@code font} when both are set.
      */
     @Parameter(property = "figlet.fontFile", alias = "fontFile")
-    private File    parmFontFile;
+    private File parmFontFile;
 
     String getFont() {
         return parmFont;

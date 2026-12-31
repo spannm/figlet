@@ -54,9 +54,9 @@ import java.util.stream.Stream;
  * @since 1.0.0
  */
 @Mojo(
-    name            = "list-fonts",
+    name = "list-fonts",
     requiresProject = false,
-    threadSafe      = true
+    threadSafe = true
 )
 public class ListFontsMojo extends AbstractFigletMojo {
 
@@ -75,7 +75,7 @@ public class ListFontsMojo extends AbstractFigletMojo {
      * configured for this goal).
      */
     @Parameter(property = "figlet.width", defaultValue = "72", alias = "width")
-    private int                 parmWidth;
+    private int parmWidth;
 
     /**
      * When {@code true}, loads every font and prints the full metadata comment block
@@ -83,7 +83,7 @@ public class ListFontsMojo extends AbstractFigletMojo {
      * This is slower but reveals author and date information embedded in each font.
      */
     @Parameter(property = FIGLET_METADATA, defaultValue = "false", alias = "metadata")
-    private boolean             parmMetadata;
+    private boolean parmMetadata;
 
     /**
      * When {@code true}, renders a short ASCII-art sample for every listed font.
@@ -91,7 +91,7 @@ public class ListFontsMojo extends AbstractFigletMojo {
      * This option is independent of {@code figlet.metadata}.
      */
     @Parameter(property = FIGLET_SAMPLE, defaultValue = "false", alias = "printSample")
-    private boolean             parmPrintSample;
+    private boolean parmPrintSample;
 
     /**
      * The text to render as a sample when {@code figlet.sample=true}.
@@ -100,7 +100,7 @@ public class ListFontsMojo extends AbstractFigletMojo {
      * the default locale, the current year, or a time-of-day greeting.
      */
     @Parameter(property = FIGLET_SAMPLE_TEXT, alias = "sampleText")
-    private String              parmSampleText;
+    private String parmSampleText;
 
     /**
      * When {@code true}, lists only the fonts that can render {@code figlet.sampleText}
@@ -110,7 +110,7 @@ public class ListFontsMojo extends AbstractFigletMojo {
      * @since 1.2.0
      */
     @Parameter(property = FIGLET_STRICT, defaultValue = "false", alias = "strict")
-    private boolean             parmStrict;
+    private boolean parmStrict;
 
     int getWidth() {
         return parmWidth;
@@ -148,7 +148,7 @@ public class ListFontsMojo extends AbstractFigletMojo {
 
         String sampleText = hasSampleText ? parmSampleText : randomSampleText();
 
-        int counter      = 0;
+        int counter = 0;
         int failureCount = 0;
         for (String name : fontNames) {
             counter++;
@@ -209,7 +209,7 @@ public class ListFontsMojo extends AbstractFigletMojo {
             }
 
             int effectiveSize = lastNonEmptyIndex + 1;
-            int maxLines      = Math.min(effectiveSize, 5);
+            int maxLines = Math.min(effectiveSize, 5);
 
             if (maxLines == 0) {
                 getLog().info(String.format("  %3s. %-20s", counter, name));

@@ -126,25 +126,53 @@ abstract class AbstractFigletMojoTestBase {
             debugEnabled = enabled;
         }
 
-        @Override public boolean isDebugEnabled()                          { return debugEnabled; }
-        @Override public void debug(CharSequence msg)                      { debugMessages.add(str(msg)); }
-        @Override public void debug(CharSequence msg, Throwable t)         { debugMessages.add(str(msg, t)); }
-        @Override public void debug(Throwable t)                           { debugMessages.add(str(t));   }
+        @Override
+        public boolean isDebugEnabled() { return debugEnabled; }
 
-        @Override public boolean isInfoEnabled()                           { return true; }
-        @Override public void info(CharSequence msg)                       { infoMessages.add(str(msg));  }
-        @Override public void info(CharSequence msg, Throwable t)          { infoMessages.add(str(msg, t)); }
-        @Override public void info(Throwable t)                            { infoMessages.add(str(t));    }
+        @Override
+        public void debug(CharSequence msg) { debugMessages.add(str(msg)); }
 
-        @Override public boolean isWarnEnabled()                           { return true; }
-        @Override public void warn(CharSequence msg)                       { warnMessages.add(str(msg));  }
-        @Override public void warn(CharSequence msg, Throwable t)          { warnMessages.add(str(msg, t)); }
-        @Override public void warn(Throwable t)                            { warnMessages.add(str(t));    }
+        @Override
+        public void debug(CharSequence msg, Throwable t) { debugMessages.add(str(msg, t)); }
 
-        @Override public boolean isErrorEnabled()                          { return true; }
-        @Override public void error(CharSequence msg)                      { errorMessages.add(str(msg)); }
-        @Override public void error(CharSequence msg, Throwable t)         { errorMessages.add(str(msg, t)); }
-        @Override public void error(Throwable t)                           { errorMessages.add(str(t));   }
+        @Override
+        public void debug(Throwable t) { debugMessages.add(str(t)); }
+
+        @Override
+        public boolean isInfoEnabled() { return true; }
+
+        @Override
+        public void info(CharSequence msg) { infoMessages.add(str(msg)); }
+
+        @Override
+        public void info(CharSequence msg, Throwable t) { infoMessages.add(str(msg, t)); }
+
+        @Override
+        public void info(Throwable t) { infoMessages.add(str(t)); }
+
+        @Override
+        public boolean isWarnEnabled() { return true; }
+
+        @Override
+        public void warn(CharSequence msg) { warnMessages.add(str(msg)); }
+
+        @Override
+        public void warn(CharSequence msg, Throwable t) { warnMessages.add(str(msg, t)); }
+
+        @Override
+        public void warn(Throwable t) { warnMessages.add(str(t)); }
+
+        @Override
+        public boolean isErrorEnabled() { return true; }
+
+        @Override
+        public void error(CharSequence msg) { errorMessages.add(str(msg)); }
+
+        @Override
+        public void error(CharSequence msg, Throwable t) { errorMessages.add(str(msg, t)); }
+
+        @Override
+        public void error(Throwable t) { errorMessages.add(str(t)); }
 
         /** {@code true} if any debug line contains {@code substring}. */
         boolean debugContains(String substring) {

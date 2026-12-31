@@ -32,7 +32,7 @@ final class AbstractFontMojoTest extends AbstractFigletMojoTestBase {
     @BeforeEach
     void setUp() {
         mojo = new RenderMojo();
-        log  = installCapturingLog(mojo);
+        log = installCapturingLog(mojo);
     }
 
     @Test
@@ -134,10 +134,10 @@ final class AbstractFontMojoTest extends AbstractFigletMojoTestBase {
     private static String buildMinimalFlf(int height) {
         StringBuilder sb = new StringBuilder();
         sb.append("flf2a$ ").append(height).append(" ").append(height)
-          .append(" 2 0 0\n");
+            .append(" 2 0 0\n");
         for (int i = 0; i < 102; i++) {
             sb.append(" @\n".repeat(Math.max(0, height - 1)))
-              .append(" @@\n");
+                .append(" @@\n");
         }
         return sb.toString();
     }

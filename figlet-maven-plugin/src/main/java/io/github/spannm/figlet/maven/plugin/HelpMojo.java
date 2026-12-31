@@ -23,9 +23,9 @@ import java.util.stream.Stream;
  * @since 1.0.0
  */
 @Mojo(
-    name            = "help",
+    name = "help",
     requiresProject = false,
-    threadSafe      = true
+    threadSafe = true
 )
 public class HelpMojo extends AbstractFigletMojo {
 

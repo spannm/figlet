@@ -52,7 +52,7 @@ public final class FigletMarkupRenderer {
     private FigletFont                           defaultFont;
     private int                                  width              = FigletRenderer.DEFAULT_WIDTH;
     private boolean                              strict             = true;
-    private BiConsumer<FigletFont, Set<Integer>> unsupportedHandler = (font, codepoints) -> { };
+    private BiConsumer<FigletFont, Set<Integer>> unsupportedHandler = (font, codepoints) -> {};
 
     /**
      * Constructs a markup renderer.

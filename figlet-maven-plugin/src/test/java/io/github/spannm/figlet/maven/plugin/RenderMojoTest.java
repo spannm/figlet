@@ -41,7 +41,7 @@ final class RenderMojoTest extends AbstractFigletMojoTestBase {
     @BeforeEach
     void setUp() {
         mojo = new RenderMojo();
-        log  = installCapturingLog(mojo);
+        log = installCapturingLog(mojo);
         setField(mojo, "parmFont", "standard");
         setField(mojo, "parmWidth", 200);
         setField(mojo, "parmStrict", false);
@@ -175,7 +175,7 @@ final class RenderMojoTest extends AbstractFigletMojoTestBase {
     @Test
     void execute_resolvesCustomMavenProperty() throws Exception {
         MavenProject project = createMinimalProject("art", "art", "2.0");
-        Properties   extra   = new Properties();
+        Properties extra = new Properties();
         extra.setProperty("my.label", "OK");
         project.getModel().getProperties().putAll(extra);
         setField(mojo, "parmProject", project);

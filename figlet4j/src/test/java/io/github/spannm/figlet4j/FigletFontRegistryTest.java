@@ -150,15 +150,14 @@ final class FigletFontRegistryTest {
 
     @Test
     void loadFont_allBuiltinFonts_shouldLoadWithoutException() {
-        FigletFontRegistry.getBuiltinFonts().keySet().forEach(name ->
-            assertThat(FigletFontRegistry.loadFont(name))
-                .as("Font '%s' should load without exception", name)
-                .isNotNull());
+        FigletFontRegistry.getBuiltinFonts().keySet().forEach(name -> assertThat(FigletFontRegistry.loadFont(name))
+            .as("Font '%s' should load without exception", name)
+            .isNotNull());
     }
 
     @Test
     void loadFont_calledTwice_shouldReturnCachedInstance() {
-        FigletFont first  = FigletFontRegistry.loadFont("standard");
+        FigletFont first = FigletFontRegistry.loadFont("standard");
         FigletFont second = FigletFontRegistry.loadFont("STANDARD");
 
         assertThat(second)
@@ -421,14 +420,13 @@ final class FigletFontRegistryTest {
         StringBuilder sb = new StringBuilder();
         // header: flf2a{hardblank} height baseline max_len old_layout comment_lines
         sb.append("flf2a$ ").append(height).append(" ").append(height)
-          .append(" 2 0 0\n");
+            .append(" 2 0 0\n");
         // 95 ASCII (32-126) + 7 Deutsch = 102 required glyphs
         for (int i = 0; i < 102; i++) {
             sb.append(" @\n".repeat(Math.max(0, height - 1)))
-              .append(" @@\n");
+                .append(" @@\n");
         }
         return sb.toString();
     }
 
 }
-

@@ -56,13 +56,13 @@ import java.util.zip.ZipInputStream;
  */
 public final class FigletFontLoader {
 
-    private static final Logger LOGGER    = System.getLogger(FigletFontLoader.class.getName());
+    private static final Logger LOGGER = System.getLogger(FigletFontLoader.class.getName());
 
     /** Required magic signature at the start of every {@code .flf} file. */
-    public static final String  MAGIC_FLF = "flf2a";
+    public static final String MAGIC_FLF = "flf2a";
 
     /** Required magic signature at the start of every {@code .tlf} file. */
-    public static final String  MAGIC_TLF = "tlf2a";
+    public static final String MAGIC_TLF = "tlf2a";
 
     /** Signature at the start of a font that is compressed as a ZIP archive. */
     private static final byte[] MAGIC_ZIP = {'P', 'K', 3, 4};
@@ -71,7 +71,7 @@ public final class FigletFontLoader {
      * Standard ASCII code points that every FIGfont must define (32–126),
      * plus the mandatory Deutsch characters (196=Ä, 214=Ö, 220=Ü, 228=ä, 246=ö, 252=ü, 223=ß).
      */
-    private static final int[]  REQUIRED_CODEPOINTS;
+    private static final int[] REQUIRED_CODEPOINTS;
 
     static {
         int[] cp = new int[95 + 7];
@@ -213,7 +213,7 @@ public final class FigletFontLoader {
      * @return index of the line following the required characters
      */
     private static int readRequiredCharacters(List<String> lines, int pos, int height, String fontName,
-                                              Map<Integer, char[][]> characters) {
+            Map<Integer, char[][]> characters) {
         int next = pos;
         for (int cp : REQUIRED_CODEPOINTS) {
             if (next >= lines.size()) {
@@ -238,7 +238,7 @@ public final class FigletFontLoader {
      * @param characters the map to add the characters to
      */
     private static void readTaggedCharacters(List<String> lines, int pos, int height, String fontName,
-                                             Map<Integer, char[][]> characters) {
+            Map<Integer, char[][]> characters) {
         int next = pos;
         while (next < lines.size()) {
             int cp = parseCodepoint(lines.get(next).trim());
@@ -268,7 +268,7 @@ public final class FigletFontLoader {
      * @throws FigletException if the file ends before {@code height} rows could be read
      */
     private static char[][] readGlyph(List<String> lines, int pos, int height,
-                                       String fontName, int cp) {
+            String fontName, int cp) {
         char[][] rows = new char[height][];
         for (int row = 0; row < height; row++) {
             if (pos + row >= lines.size()) {
@@ -527,4 +527,3 @@ public final class FigletFontLoader {
     }
 
 }
-

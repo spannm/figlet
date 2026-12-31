@@ -638,7 +638,7 @@ final class FigletRendererTest {
         for (int cp = 33; cp <= 126; cp++) {
             chars.put(cp, glyph);
         }
-        for (int cp : new int[]{196, 214, 220, 228, 246, 252, 223}) {
+        for (int cp : new int[] {196, 214, 220, 228, 246, 252, 223}) {
             chars.put(cp, glyph);
         }
         // Also add '?' for lenient-mode fallback

@@ -59,9 +59,9 @@ import java.util.stream.Stream;
  */
 public final class FigletFontRegistry {
 
-    private static final Logger            LOGGER          = System.getLogger(FigletFontRegistry.class.getName());
-    private static final String            FONTS_DIR       = "fonts";
-    private static final String            EXTERNAL_PREFIX = "external:";
+    private static final Logger LOGGER          = System.getLogger(FigletFontRegistry.class.getName());
+    private static final String FONTS_DIR       = "fonts";
+    private static final String EXTERNAL_PREFIX = "external:";
 
     /** Runtime-registered external fonts: lowercase name → file-system path */
     private static final Map<String, Path> EXTERNAL_FONTS = new ConcurrentHashMap<>();
@@ -378,4 +378,3 @@ public final class FigletFontRegistry {
     }
 
 }
-

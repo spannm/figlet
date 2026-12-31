@@ -27,7 +27,7 @@ final class HelpMojoTest extends AbstractFigletMojoTestBase {
     @BeforeEach
     void setUp() {
         mojo = new HelpMojo();
-        log  = installCapturingLog(mojo);
+        log = installCapturingLog(mojo);
     }
 
     @Test

@@ -25,29 +25,29 @@ import java.util.regex.Pattern;
  */
 final class FigletFontCommentNormalizer {
 
-    private static final Logger            LOGGER                    = System.getLogger(FigletFontCommentNormalizer.class.getName());
+    private static final Logger LOGGER = System.getLogger(FigletFontCommentNormalizer.class.getName());
 
     // matches explicit prefixes like "Date:" or "Last change:" case-insensitive at the start
-    private static final Pattern           KNOWN_PREFIX_PATTERN      = Pattern.compile(
+    private static final Pattern KNOWN_PREFIX_PATTERN = Pattern.compile(
         "(?i)^(?:date:\\s*|last\\s+change:\\s*)");
 
     // removes English ordinal suffixes from days (e.g., 17th -> 17, 23rd -> 23)
-    private static final Pattern           ORDINAL_SUFFIX_PATTERN    = Pattern.compile(
+    private static final Pattern ORDINAL_SUFFIX_PATTERN = Pattern.compile(
         "(?i)\\b(\\d+)(?:st|nd|rd|th)\\b");
 
     // truncates timestamps and timezones from the end (e.g., 00:04:25 GMT)
-    private static final Pattern           TIMESTAMP_CLEANUP_PATTERN = Pattern.compile(
+    private static final Pattern TIMESTAMP_CLEANUP_PATTERN = Pattern.compile(
         "\\s+\\d{2}:\\d{2}:\\d{2}\\s+GMT$");
 
     // checks if a line contains at least three or more alphanumeric characters
-    private static final Pattern           ALPHANUMERIC_PATTERN      = Pattern.compile(
+    private static final Pattern ALPHANUMERIC_PATTERN = Pattern.compile(
         "[a-zA-Z0-9]{3,}");
 
     // checks if a line contains at least two digits
-    private static final Pattern           HAS_DIGITS_PATTERN        = Pattern.compile(
+    private static final Pattern HAS_DIGITS_PATTERN = Pattern.compile(
         "\\d{2,}");
 
-    private static final DateTimeFormatter FLEXIBLE_DATE_FORMATTER   = new DateTimeFormatterBuilder()
+    private static final DateTimeFormatter FLEXIBLE_DATE_FORMATTER = new DateTimeFormatterBuilder()
         .appendOptional(DateTimeFormatter.ofPattern("d MMM yyyy"))   // 13 Feb 1994 / 8 June 1994
         .appendOptional(DateTimeFormatter.ofPattern("d MMMM, yyyy")) // 17 June, 1994 (after ordinal strip)
         .appendOptional(DateTimeFormatter.ofPattern("d MMMM yyyy"))  // 8 June 1994
@@ -79,13 +79,13 @@ final class FigletFontCommentNormalizer {
 
             // skip initial junk (leading blanks or rows matching the font file name)
             .dropWhile(line -> line.isBlank()
-                       || isFileNameMatch(line, lcFontName))
+                || isFileNameMatch(line, lcFontName))
 
             // stop comment processing if line looks like ASCII art
             .takeWhile(line -> line.isBlank()
-                       || (ALPHANUMERIC_PATTERN.matcher(line).find()
-                           && !line.startsWith("Explanation of first line")
-                           && !line.startsWith("Permission is hereby given")))
+                || (ALPHANUMERIC_PATTERN.matcher(line).find()
+                    && !line.startsWith("Explanation of first line")
+                    && !line.startsWith("Permission is hereby given")))
 
             // filter internal blank lines from the final output list
             .filter(line -> !line.isBlank())
@@ -137,4 +137,3 @@ final class FigletFontCommentNormalizer {
     }
 
 }
-

@@ -43,28 +43,28 @@ import java.util.TreeSet;
 public final class FigletFont {
 
     /** Layout bit: smush two equal characters into one. */
-    static final int                     SMUSH_EQUAL     = 1;
+    static final int SMUSH_EQUAL     = 1;
     /** Layout bit: an underscore is replaced by a border character. */
-    static final int                     SMUSH_LOWLINE   = 2;
+    static final int SMUSH_LOWLINE   = 2;
     /** Layout bit: of two border characters of different classes, the later class wins. */
-    static final int                     SMUSH_HIERARCHY = 4;
+    static final int SMUSH_HIERARCHY = 4;
     /** Layout bit: opposing brackets, braces or parentheses become a vertical bar. */
-    static final int                     SMUSH_PAIR      = 8;
+    static final int SMUSH_PAIR      = 8;
     /** Layout bit: slashes and angle brackets form a vertical bar, a Y or an X. */
-    static final int                     SMUSH_BIGX      = 16;
+    static final int SMUSH_BIGX      = 16;
     /** Layout bit: two hardblanks are smushed into one. */
-    static final int                     SMUSH_HARDBLANK = 32;
+    static final int SMUSH_HARDBLANK = 32;
     /** Layout bit: glyphs are fitted together. */
-    static final int                     LAYOUT_FITTING  = 64;
+    static final int LAYOUT_FITTING  = 64;
     /** Layout bit: glyphs are smushed together. */
-    static final int                     LAYOUT_SMUSHING = 128;
+    static final int LAYOUT_SMUSHING = 128;
 
     /** Maximum number of non-ASCII characters listed one by one in {@link #getCharacterSummary()}. */
-    private static final int             MAX_LISTED        = 20;
+    private static final int         MAX_LISTED        = 20;
     /** Maximum number of incomplete Unicode blocks counted one by one in {@link #getCharacterSummary()}. */
-    private static final int             MAX_LISTED_BLOCKS = 5;
+    private static final int         MAX_LISTED_BLOCKS = 5;
     /** Words in names of Unicode blocks that are kept in uppercase. */
-    private static final Set<String>     ACRONYMS          = Set.of("CJK", "IPA", "NKO", "UCAS");
+    private static final Set<String> ACRONYMS          = Set.of("CJK", "IPA", "NKO", "UCAS");
 
     private final String                 name;
     private final char                   hardblank;
@@ -77,12 +77,12 @@ public final class FigletFont {
     private final int                    layout;
 
     FigletFont(String fontName, char hardblank, int height, int baseline,
-               List<String> comment, Map<Integer, char[][]> characters) {
+            List<String> comment, Map<Integer, char[][]> characters) {
         this(fontName, hardblank, height, baseline, comment, characters, false, LAYOUT_FITTING);
     }
 
     FigletFont(String fontName, char hardblank, int height, int baseline,
-               List<String> comment, Map<Integer, char[][]> characters, boolean rightToLeft, int layout) {
+            List<String> comment, Map<Integer, char[][]> characters, boolean rightToLeft, int layout) {
 
         this.name = requireNonNull(fontName, "fontName");
         this.rightToLeft = rightToLeft;

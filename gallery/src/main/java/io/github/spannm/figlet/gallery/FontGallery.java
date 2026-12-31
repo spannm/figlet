@@ -63,53 +63,53 @@ public class FontGallery {
 
     /** Plugin configuration, formatted with the version and the font name. */
     private static final String PLUGIN_SNIPPET = """
-        <plugin>
-          <groupId>io.github.spannm</groupId>
-          <artifactId>figlet-maven-plugin</artifactId>
-          <version>%s</version>
-          <configuration>
-            <font>%s</font>
-          </configuration>
-          <executions>
-            <execution>
-              <goals>
-                <goal>render</goal>
-              </goals>
-            </execution>
-          </executions>
-        </plugin>""";
+            <plugin>
+              <groupId>io.github.spannm</groupId>
+              <artifactId>figlet-maven-plugin</artifactId>
+              <version>%s</version>
+              <configuration>
+                <font>%s</font>
+              </configuration>
+              <executions>
+                <execution>
+                  <goals>
+                    <goal>render</goal>
+                  </goals>
+                </execution>
+              </executions>
+            </plugin>""";
 
     /** Plugin configuration that writes a Spring Boot banner.txt, formatted with the version and the font name. */
     private static final String SPRING_BOOT_SNIPPET = """
-        <plugin>
-          <groupId>io.github.spannm</groupId>
-          <artifactId>figlet-maven-plugin</artifactId>
-          <version>%s</version>
-          <configuration>
-            <font>%s</font>
-            <outputFile>${project.build.outputDirectory}/banner.txt</outputFile>
-          </configuration>
-          <executions>
-            <execution>
-              <goals>
-                <goal>render</goal>
-              </goals>
-            </execution>
-          </executions>
-        </plugin>""";
+            <plugin>
+              <groupId>io.github.spannm</groupId>
+              <artifactId>figlet-maven-plugin</artifactId>
+              <version>%s</version>
+              <configuration>
+                <font>%s</font>
+                <outputFile>${project.build.outputDirectory}/banner.txt</outputFile>
+              </configuration>
+              <executions>
+                <execution>
+                  <goals>
+                    <goal>render</goal>
+                  </goals>
+                </execution>
+              </executions>
+            </plugin>""";
 
     /** Java usage, formatted with the font name and the sample text. */
     private static final String JAVA_SNIPPET = """
-        FigletFont font = FigletFontRegistry.loadFont("%s");
-        System.out.println(new FigletRenderer(font).render("%s"));""";
+            FigletFont font = FigletFontRegistry.loadFont("%s");
+            System.out.println(new FigletRenderer(font).render("%s"));""";
 
     /** Dependency on the extended font pack, formatted with the version. */
     private static final String XERO_SNIPPET = """
-        <dependency>
-          <groupId>io.github.spannm</groupId>
-          <artifactId>figlet-fonts-xero</artifactId>
-          <version>%s</version>
-        </dependency>""";
+            <dependency>
+              <groupId>io.github.spannm</groupId>
+              <artifactId>figlet-fonts-xero</artifactId>
+              <version>%s</version>
+            </dependency>""";
 
     private final Path        outDir;
     private final String      version;
@@ -178,10 +178,10 @@ public class FontGallery {
         }
         write("sitemap.xml", sitemap(entries, lastModified));
         write("robots.txt", String.format("""
-            User-agent: *
-            Allow: /
-            Sitemap: %ssitemap.xml
-            """, BASE_URL));
+                User-agent: *
+                Allow: /
+                Sitemap: %ssitemap.xml
+                """, BASE_URL));
         write(".nojekyll", "");
         System.out.printf("Wrote %d font pages to %s%n", entries.size(), outDir.toAbsolutePath());
     }
@@ -238,53 +238,53 @@ public class FontGallery {
         long defaultCount = entries.stream().filter(Entry::inDefaultPack).count();
         String cards = entries.stream().map(e -> card(e, "fonts/")).collect(Collectors.joining("\n"));
         String body = String.format("""
-            <header class="hero">
-                <pre class="art hero-art" aria-hidden="true">%1$s</pre>
-                <h1>FIGlet font gallery</h1>
-                <p>All %2$d FIGlet and TOIlet fonts available in <a href="%3$s">figlet</a>, a pure-Java FIGlet library and Maven plugin.
-                    %4$d of them come with figlet4j, the others with the optional figlet-fonts-xero module.
-                    Every sample on this site was rendered by figlet4j %5$s, select a font for its character set and usage.</p>
-            </header>
-            <div class="controls" role="search">
-                <input id="q" type="search" placeholder="Search %2$d fonts" aria-label="Search fonts" autocomplete="off">
-                <select id="pack" aria-label="Font pack">
-                    <option value="">All font packs</option>
-                    <option value="default">%6$s</option>
-                    <option value="xero">%7$s</option>
-                </select>
-                <select id="type" aria-label="Font type">
-                    <option value="">All types</option>
-                    <option value="flf">FIGfont (.flf)</option>
-                    <option value="tlf">TOIlet (.tlf)</option>
-                </select>
-                <input id="text" type="text" placeholder="Only fonts that can render..." aria-label="Only fonts that can render this text" autocomplete="off">
-                <span id="count" aria-live="polite"></span>
-            </div>
-            <main class="grid">
-            %8$s
-            </main>
-            <p id="empty" hidden>No font matches your search.</p>""",
+                <header class="hero">
+                    <pre class="art hero-art" aria-hidden="true">%1$s</pre>
+                    <h1>FIGlet font gallery</h1>
+                    <p>All %2$d FIGlet and TOIlet fonts available in <a href="%3$s">figlet</a>, a pure-Java FIGlet library and Maven plugin.
+                        %4$d of them come with figlet4j, the others with the optional figlet-fonts-xero module.
+                        Every sample on this site was rendered by figlet4j %5$s, select a font for its character set and usage.</p>
+                </header>
+                <div class="controls" role="search">
+                    <input id="q" type="search" placeholder="Search %2$d fonts" aria-label="Search fonts" autocomplete="off">
+                    <select id="pack" aria-label="Font pack">
+                        <option value="">All font packs</option>
+                        <option value="default">%6$s</option>
+                        <option value="xero">%7$s</option>
+                    </select>
+                    <select id="type" aria-label="Font type">
+                        <option value="">All types</option>
+                        <option value="flf">FIGfont (.flf)</option>
+                        <option value="tlf">TOIlet (.tlf)</option>
+                    </select>
+                    <input id="text" type="text" placeholder="Only fonts that can render..." aria-label="Only fonts that can render this text" autocomplete="off">
+                    <span id="count" aria-live="polite"></span>
+                </div>
+                <main class="grid">
+                %8$s
+                </main>
+                <p id="empty" hidden>No font matches your search.</p>""",
             esc(render(FigletFontRegistry.loadFont(TITLE_FONT), TITLE_TEXT)), entries.size(), REPO_URL, defaultCount, esc(version),
             DEFAULT_PACK, XERO_PACK, cards);
 
         String head = String.format("""
-            <meta name="google-site-verification" content="%s">
-            <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "SoftwareSourceCode",
-                "name": "figlet",
-                "description": "Pure-Java FIGlet library and Maven plugin for rendering text as ASCII art",
-                "codeRepository": "%s",
-                "programmingLanguage": "Java",
-                "license": "https://www.apache.org/licenses/LICENSE-2.0",
-                "version": "%s"
-            }
-            </script>""", GOOGLE_SITE_VERIFICATION, REPO_URL, esc(version));
+                <meta name="google-site-verification" content="%s">
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "SoftwareSourceCode",
+                    "name": "figlet",
+                    "description": "Pure-Java FIGlet library and Maven plugin for rendering text as ASCII art",
+                    "codeRepository": "%s",
+                    "programmingLanguage": "Java",
+                    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+                    "version": "%s"
+                }
+                </script>""", GOOGLE_SITE_VERIFICATION, REPO_URL, esc(version));
 
         String description = String.format("""
-            Preview all %d FIGlet and TOIlet fonts that come with figlet4j, the pure-Java FIGlet library and Maven plugin. \
-            Search by name, compare samples and copy the Maven or Java snippet for each font.""", entries.size());
+                Preview all %d FIGlet and TOIlet fonts that come with figlet4j, the pure-Java FIGlet library and Maven plugin. \
+                Search by name, compare samples and copy the Maven or Java snippet for each font.""", entries.size());
         return page(String.format("FIGlet Font Gallery: %d ASCII Art Fonts for Java", entries.size()), description, BASE_URL, "", head, body);
     }
 
@@ -297,11 +297,11 @@ public class FontGallery {
      */
     static String card(Entry e, String dir) {
         return String.format("""
-            <a class="card" href="%s%s.html" data-name="%s" data-pack="%s" data-type="%s" data-chars="%s">
-                <pre class="art fit" aria-hidden="true">%s</pre>
-                <span class="card-name">%s</span>
-                <span class="card-meta">.%s, %d lines, %s</span>
-            </a>""",
+                <a class="card" href="%s%s.html" data-name="%s" data-pack="%s" data-type="%s" data-chars="%s">
+                    <pre class="art fit" aria-hidden="true">%s</pre>
+                    <span class="card-name">%s</span>
+                    <span class="card-meta">.%s, %d lines, %s</span>
+                </a>""",
             dir, e.slug(), esc(e.name().toLowerCase(Locale.ROOT)), e.inDefaultPack() ? "default" : "xero", e.type(),
             codepointRanges(e.font().getSupportedCodepoints()), esc(render(e.font(), SAMPLE_TEXT)), esc(e.name()), e.type(), e.font().getHeight(), e.packLabel());
     }
@@ -319,45 +319,45 @@ public class FontGallery {
         FigletFont font = e.font();
         String charset = CHARSET_LINES.stream().map(s -> render(font, s)).collect(Collectors.joining("\n"));
         String body = String.format("""
-            <nav class="crumbs"><a href="../">Font gallery</a> / %1$s</nav>
-            <header>
-                <h1>%1$s %2$s font</h1>
-                <p class="lead">ASCII art font (.%3$s), %4$d lines high, included in %5$s.</p>
-            </header>
-            <pre class="art big">%6$s</pre>
-            <section>
-                <h2>Sample text</h2>
-                <pre class="art">%7$s</pre>
-            </section>
-            <section>
-                <h2>Character set</h2>
-                <pre class="art">%8$s</pre>
-            </section>
-            %9$s
-            %10$s
-            %11$s
-            %12$s
-            %13$s
-            %14$s""",
+                <nav class="crumbs"><a href="../">Font gallery</a> / %1$s</nav>
+                <header>
+                    <h1>%1$s %2$s font</h1>
+                    <p class="lead">ASCII art font (.%3$s), %4$d lines high, included in %5$s.</p>
+                </header>
+                <pre class="art big">%6$s</pre>
+                <section>
+                    <h2>Sample text</h2>
+                    <pre class="art">%7$s</pre>
+                </section>
+                <section>
+                    <h2>Character set</h2>
+                    <pre class="art">%8$s</pre>
+                </section>
+                %9$s
+                %10$s
+                %11$s
+                %12$s
+                %13$s
+                %14$s""",
             esc(e.name()), e.formatLabel(), e.type(), font.getHeight(), e.packLabel(),
             esc(render(font, e.name())), esc(render(font, SAMPLE_TEXT)), esc(charset),
             supportedCharacters(e), details(e), usage(e), fontInfo(e), similarFonts(similar), pager(prev, next));
 
         String description = String.format("""
-            Preview of the %s FIGlet font (.%s, %d lines high) with sample text and character set. \
-            Use it in Java with figlet4j, in your Maven build or as a Spring Boot banner.""", e.name(), e.type(), font.getHeight());
+                Preview of the %s FIGlet font (.%s, %d lines high) with sample text and character set. \
+                Use it in Java with figlet4j, in your Maven build or as a Spring Boot banner.""", e.name(), e.type(), font.getHeight());
         String url = BASE_URL + "fonts/" + e.slug() + ".html";
         String head = String.format("""
-            <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Font gallery", "item": "%s"},
-                    {"@type": "ListItem", "position": 2, "name": %s, "item": "%s"}
-                ]
-            }
-            </script>""", BASE_URL, json(e.name()), url);
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Font gallery", "item": "%s"},
+                        {"@type": "ListItem", "position": 2, "name": %s, "item": "%s"}
+                    ]
+                }
+                </script>""", BASE_URL, json(e.name()), url);
         return page(String.format("%s %s Font - ASCII Art Preview", e.name(), e.formatLabel()), description, url, "../", head, body);
     }
 
@@ -373,7 +373,7 @@ public class FontGallery {
     static List<Entry> similar(Entry e, List<Entry> entries) {
         Set<String> words = e.words();
         int height = e.font().getHeight();
-        Comparator<Entry> order = Comparator.<Entry> comparingLong(o -> -o.words().stream().filter(words::contains).count())
+        Comparator<Entry> order = Comparator.<Entry>comparingLong(o -> -o.words().stream().filter(words::contains).count())
             .thenComparingInt(o -> Math.abs(o.font().getHeight() - height))
             .thenComparingInt(o -> o.layoutLabel().equals(e.layoutLabel()) ? 0 : 1)
             .thenComparingInt(o -> Math.abs(o.width() - e.width()))
@@ -397,12 +397,12 @@ public class FontGallery {
             return "";
         }
         return String.format("""
-            <section>
-                <h2>Similar fonts</h2>
-                <div class="grid">
-                %s
-                </div>
-            </section>""", similar.stream().map(o -> card(o, "")).collect(Collectors.joining("\n")));
+                <section>
+                    <h2>Similar fonts</h2>
+                    <div class="grid">
+                    %s
+                    </div>
+                </section>""", similar.stream().map(o -> card(o, "")).collect(Collectors.joining("\n")));
     }
 
     /**
@@ -418,11 +418,11 @@ public class FontGallery {
             .map(cp -> esc(Character.toString(cp)))
             .collect(Collectors.joining(" "));
         return String.format("""
-            <section>
-                <h2>Supported characters</h2>
-                <p>The font can render %d characters: %s.</p>
-                <p class="chars">%s</p>
-            </section>""", supported.size(), esc(e.font().getCharacterSummary()), chars);
+                <section>
+                    <h2>Supported characters</h2>
+                    <p>The font can render %d characters: %s.</p>
+                    <p class="chars">%s</p>
+                </section>""", supported.size(), esc(e.font().getCharacterSummary()), chars);
     }
 
     /**
@@ -474,19 +474,19 @@ public class FontGallery {
         String variants = e.variants().isEmpty() ? ""
             : String.format("<tr><th>Also spelled</th><td>%s</td></tr>", esc(String.join(", ", e.variants())));
         return String.format("""
-            <section>
-                <h2>Details</h2>
-                <table class="facts">
-                    <tr><th>Name</th><td><code>%s</code></td></tr>
-                    <tr><th>Format</th><td>%s (.%s)</td></tr>
-                    <tr><th>Font pack</th><td>%s</td></tr>
-                    <tr><th>Height</th><td>%d lines, baseline at %d</td></tr>
-                    <tr><th>Layout</th><td>%s</td></tr>
-                    <tr><th>Print direction</th><td>%s</td></tr>
-                    <tr><th>Characters</th><td>%d</td></tr>
-                    %s
-                </table>
-            </section>""",
+                <section>
+                    <h2>Details</h2>
+                    <table class="facts">
+                        <tr><th>Name</th><td><code>%s</code></td></tr>
+                        <tr><th>Format</th><td>%s (.%s)</td></tr>
+                        <tr><th>Font pack</th><td>%s</td></tr>
+                        <tr><th>Height</th><td>%d lines, baseline at %d</td></tr>
+                        <tr><th>Layout</th><td>%s</td></tr>
+                        <tr><th>Print direction</th><td>%s</td></tr>
+                        <tr><th>Characters</th><td>%d</td></tr>
+                        %s
+                    </table>
+                </section>""",
             esc(e.name()), e.formatLabel(), e.type(), e.packLabel(), font.getHeight(), font.getBaseline(),
             e.layoutLabel(), font.isRightToLeft() ? "right to left" : "left to right", font.getSupportedCodepoints().size(), variants);
     }
@@ -499,20 +499,20 @@ public class FontGallery {
      */
     String usage(Entry e) {
         String xero = e.inDefaultPack() ? "" : String.format("""
-            <p>This font is not part of the default font pack, so add figlet-fonts-xero next to figlet4j:</p>
-            <pre class="code"><code>%s</code></pre>""", esc(String.format(XERO_SNIPPET, version)));
+                <p>This font is not part of the default font pack, so add figlet-fonts-xero next to figlet4j:</p>
+                <pre class="code"><code>%s</code></pre>""", esc(String.format(XERO_SNIPPET, version)));
         return String.format("""
-            <section>
-                <h2>Use it</h2>
-                <p>In the build log, with <a href="%1$s#installation">figlet-maven-plugin</a>, which includes all fonts:</p>
-                <pre class="code"><code>%2$s</code></pre>
-                <p>As a <a href="%1$s#spring-boot-banner">Spring Boot banner</a>: the plugin writes banner.txt at build time, \
-            so the application needs no runtime dependency on figlet:</p>
-                <pre class="code"><code>%3$s</code></pre>
-                <p>In Java, with <a href="%1$s#as-a-java-library-figlet4j">figlet4j</a>:</p>
-                <pre class="code"><code>%4$s</code></pre>
-                %5$s
-            </section>""",
+                <section>
+                    <h2>Use it</h2>
+                    <p>In the build log, with <a href="%1$s#installation">figlet-maven-plugin</a>, which includes all fonts:</p>
+                    <pre class="code"><code>%2$s</code></pre>
+                    <p>As a <a href="%1$s#spring-boot-banner">Spring Boot banner</a>: the plugin writes banner.txt at build time, \
+                so the application needs no runtime dependency on figlet:</p>
+                    <pre class="code"><code>%3$s</code></pre>
+                    <p>In Java, with <a href="%1$s#as-a-java-library-figlet4j">figlet4j</a>:</p>
+                    <pre class="code"><code>%4$s</code></pre>
+                    %5$s
+                </section>""",
             REPO_URL, esc(String.format(PLUGIN_SNIPPET, version, e.name())), esc(String.format(SPRING_BOOT_SNIPPET, version, e.name())),
             esc(String.format(JAVA_SNIPPET, e.name(), SAMPLE_TEXT)), xero);
     }
@@ -529,11 +529,11 @@ public class FontGallery {
             return "";
         }
         return String.format("""
-            <section>
-                <h2>Font info</h2>
-                <p>The header comment of the font file, with its author and license where given.</p>
-                <pre class="comment">%s</pre>
-            </section>""", esc(comment));
+                <section>
+                    <h2>Font info</h2>
+                    <p>The header comment of the font file, with its author and license where given.</p>
+                    <pre class="comment">%s</pre>
+                </section>""", esc(comment));
     }
 
     /**
@@ -547,10 +547,10 @@ public class FontGallery {
         String prevLink = prev == null ? "<span></span>" : String.format("<a href=\"%s.html\" rel=\"prev\">&larr; %s</a>", prev.slug(), esc(prev.name()));
         String nextLink = next == null ? "<span></span>" : String.format("<a href=\"%s.html\" rel=\"next\">%s &rarr;</a>", next.slug(), esc(next.name()));
         return String.format("""
-            <nav class="pager">
-                %s
-                %s
-            </nav>""", prevLink, nextLink);
+                <nav class="pager">
+                    %s
+                    %s
+                </nav>""", prevLink, nextLink);
     }
 
     /**
@@ -566,36 +566,36 @@ public class FontGallery {
      */
     String page(String title, String description, String canonical, String root, String head, String body) {
         return String.format("""
-            <!doctype html>
-            <html lang="en">
-            <head>
-                <meta charset="utf-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>%1$s</title>
-                <meta name="description" content="%2$s">
-                <link rel="canonical" href="%3$s">
-                <meta property="og:type" content="website">
-                <meta property="og:title" content="%1$s">
-                <meta property="og:description" content="%2$s">
-                <meta property="og:url" content="%3$s">
-                <meta property="og:image" content="%4$sassets/social-preview.png">
-                <meta name="twitter:card" content="summary_large_image">
-                <link rel="stylesheet" href="%5$sassets/style.css">
-                %6$s
-            </head>
-            <body>
-                <div class="wrap">
-                    %7$s
-                    <footer>
-                        <p>Rendered with figlet4j %8$s, part of <a href="%9$s">figlet</a>, a pure-Java FIGlet library and Maven plugin
-                            (Apache License 2.0). Fonts from <a href="https://www.figlet.org">figlet.org</a>
-                            and <a href="https://github.com/xero/figlet-fonts">xero/figlet-fonts</a> retain their original licenses.</p>
-                    </footer>
-                </div>
-                <script src="%5$sassets/gallery.js"></script>
-            </body>
-            </html>
-            """, esc(title), esc(description), canonical, BASE_URL, root, head, body, esc(version), REPO_URL);
+                <!doctype html>
+                <html lang="en">
+                <head>
+                    <meta charset="utf-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1">
+                    <title>%1$s</title>
+                    <meta name="description" content="%2$s">
+                    <link rel="canonical" href="%3$s">
+                    <meta property="og:type" content="website">
+                    <meta property="og:title" content="%1$s">
+                    <meta property="og:description" content="%2$s">
+                    <meta property="og:url" content="%3$s">
+                    <meta property="og:image" content="%4$sassets/social-preview.png">
+                    <meta name="twitter:card" content="summary_large_image">
+                    <link rel="stylesheet" href="%5$sassets/style.css">
+                    %6$s
+                </head>
+                <body>
+                    <div class="wrap">
+                        %7$s
+                        <footer>
+                            <p>Rendered with figlet4j %8$s, part of <a href="%9$s">figlet</a>, a pure-Java FIGlet library and Maven plugin
+                                (Apache License 2.0). Fonts from <a href="https://www.figlet.org">figlet.org</a>
+                                and <a href="https://github.com/xero/figlet-fonts">xero/figlet-fonts</a> retain their original licenses.</p>
+                        </footer>
+                    </div>
+                    <script src="%5$sassets/gallery.js"></script>
+                </body>
+                </html>
+                """, esc(title), esc(description), canonical, BASE_URL, root, head, body, esc(version), REPO_URL);
     }
 
     /**
@@ -611,12 +611,12 @@ public class FontGallery {
             .map(e -> String.format("    <url><loc>%sfonts/%s.html</loc><lastmod>%s</lastmod></url>", BASE_URL, e.slug(), lastmod))
             .collect(Collectors.joining("\n"));
         return String.format("""
-            <?xml version="1.0" encoding="UTF-8"?>
-            <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-                <url><loc>%1$s</loc><lastmod>%2$s</lastmod></url>
-            %3$s
-            </urlset>
-            """, BASE_URL, lastmod, urls);
+                <?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                    <url><loc>%1$s</loc><lastmod>%2$s</lastmod></url>
+                %3$s
+                </urlset>
+                """, BASE_URL, lastmod, urls);
     }
 
     /**

@@ -18,11 +18,11 @@ import java.util.Map;
 @SuppressWarnings({"checkstyle:MethodName", "PMD.LinguisticNaming"})
 final class FigletFontTest {
 
-    private final char[][] aGlyph = new char[][] {
+    private final char[][]   aGlyph      = new char[][] {
         {' ', '_', ' '},
         {'|', ' ', '|'}
     };
-    private final char[][]   bGlyph = new char[][] {
+    private final char[][]   bGlyph      = new char[][] {
         {'|', '\\'},
         {'|', '/'}
     };

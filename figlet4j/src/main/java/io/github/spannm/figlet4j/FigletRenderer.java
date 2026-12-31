@@ -65,16 +65,16 @@ import java.util.function.BiConsumer;
 public final class FigletRenderer {
 
     /** Default terminal/output width in characters. Matches the classic FIGlet default. */
-    public static final int  DEFAULT_WIDTH = 72;
+    public static final int DEFAULT_WIDTH = 72;
 
     /** Character classes of the hierarchy smushing rule, lowest first. */
     private static final String[] HIERARCHY = {"|", "/\\", "[]", "{}", "()", "<>"};
 
     private final FigletFont font;
-    private int              width         = DEFAULT_WIDTH;
-    private boolean          strict        = true;
+    private int              width  = DEFAULT_WIDTH;
+    private boolean          strict = true;
 
-    private BiConsumer<FigletFont, Set<Integer>> unsupportedHandler = (font, codepoints) -> { };
+    private BiConsumer<FigletFont, Set<Integer>> unsupportedHandler = (font, codepoints) -> {};
 
     /**
      * Constructs a renderer for the given font.
@@ -175,7 +175,7 @@ public final class FigletRenderer {
             if (strict) {
                 throw new FigletException(String.format(
                     "%s not supported by font '%s'. "
-                    + "Use a different font, or set strict=false to replace unsupported characters.",
+                        + "Use a different font, or set strict=false to replace unsupported characters.",
                     describeUnsupported(unsupported), font.getName()));
             }
             unsupportedHandler.accept(font, unsupported);
@@ -446,7 +446,7 @@ public final class FigletRenderer {
      * @return the winning character, or 0 if the rule does not apply
      */
     private static char hierarchyWinner(char left, char right) {
-        int leftClass  = hierarchyClass(left);
+        int leftClass = hierarchyClass(left);
         int rightClass = hierarchyClass(right);
         if (leftClass < 0 || rightClass < 0 || leftClass == rightClass) {
             return 0;
@@ -683,7 +683,7 @@ public final class FigletRenderer {
          * @return number of overlapping columns
          */
         private int overlapAmount(char[][] glyph) {
-            int width  = glyph[0].length;
+            int width = glyph[0].length;
             int amount = width;
             for (int r = 0; r < rows.length; r++) {
                 StringBuilder row = rows[r];

@@ -105,9 +105,9 @@ import java.util.regex.Pattern;
  * @since 1.0.0
  */
 @Mojo(
-    name            = "render",
-    defaultPhase    = LifecyclePhase.VALIDATE,
-    threadSafe      = true
+    name = "render",
+    defaultPhase = LifecyclePhase.VALIDATE,
+    threadSafe = true
 )
 public class RenderMojo extends AbstractFontMojo {
 
@@ -119,7 +119,7 @@ public class RenderMojo extends AbstractFontMojo {
      * Long lines are wrapped at word boundaries.
      */
     @Parameter(property = "figlet.width", defaultValue = "72", alias = "width")
-    private int                  parmWidth;
+    private int parmWidth;
 
     /**
      * The content to render.<br>
@@ -138,7 +138,7 @@ public class RenderMojo extends AbstractFontMojo {
         defaultValue = "<lineBreak/><figletFont>${project.name}</figletFont><lineBreak/><preserveWhitespace>    v${project.version}</preserveWhitespace><lineBreak/>",
         required = true,
         alias = "content")
-    private String               parmContent;
+    private String parmContent;
 
     /**
      * When {@code true} (the default), the goal fails immediately if the input
@@ -150,7 +150,7 @@ public class RenderMojo extends AbstractFontMojo {
     @Parameter(property = "figlet.strict",
         defaultValue = "true",
         alias = "strict")
-    private boolean              parmStrict;
+    private boolean parmStrict;
 
     /**
      * Where to output the ASCII art banner.<br>
@@ -159,7 +159,7 @@ public class RenderMojo extends AbstractFontMojo {
     @Parameter(property = "figlet.target",
         defaultValue = "info",
         alias = "target")
-    private String               parmTarget;
+    private String parmTarget;
 
     /**
      * File to write the ASCII art banner to, in UTF-8, instead of the build log.<br>
@@ -169,7 +169,7 @@ public class RenderMojo extends AbstractFontMojo {
      */
     @Parameter(property = "figlet.outputFile",
         alias = "outputFile")
-    private File                 parmOutputFile;
+    private File parmOutputFile;
 
     /**
      * When {@code true} (the default), this goal only runs for the
@@ -181,11 +181,11 @@ public class RenderMojo extends AbstractFontMojo {
     @Parameter(property = "figlet.executionRootOnly",
         defaultValue = "true",
         alias = "executionRootOnly")
-    private boolean               parmExecutionRootOnly;
+    private boolean parmExecutionRootOnly;
 
     /** The current Maven project, injected automatically. */
     @Parameter(defaultValue = "${project}", readonly = true, required = true, alias = "project")
-    private MavenProject         parmProject;
+    private MavenProject parmProject;
 
     int getWidth() {
         return parmWidth;
@@ -381,7 +381,7 @@ public class RenderMojo extends AbstractFontMojo {
         Matcher m = PROPERTY_PATTERN.matcher(input);
         StringBuilder sb = new StringBuilder();
         while (m.find()) {
-            String key   = m.group(1);
+            String key = m.group(1);
             String value = resolveProjectProperty(key);
             if (value == null) {
                 value = props.getProperty(key);

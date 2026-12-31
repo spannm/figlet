@@ -46,8 +46,8 @@ public final class FigletMarkupParser {
 
     private static final Pattern TOKEN_PATTERN = Pattern.compile(
         "<figletFont(\\s[^>]*)?>(.*?)</figletFont>"
-        + "|<lineBreak\\s*/>"
-        + "|<preserveWhitespace\\s*>(.*?)</preserveWhitespace>",
+            + "|<lineBreak\\s*/>"
+            + "|<preserveWhitespace\\s*>(.*?)</preserveWhitespace>",
         Pattern.DOTALL);
 
     /** Matches the attribute part of a {@code <figletFont>} tag that names a font. */
@@ -207,10 +207,10 @@ public final class FigletMarkupParser {
     private static FigletException malformedMarkup(String found, String text, int index) {
         return new FigletException(String.format(
             "Malformed figlet markup: found '%s' that is not part of a valid "
-            + "<figletFont [name=\"...\"]>...</figletFont>, <lineBreak/>, or "
-            + "<preserveWhitespace>...</preserveWhitespace> tag. "
-            + "Check for a missing closing tag or an unquoted 'name' attribute. "
-            + "Fragment: \"%s\"",
+                + "<figletFont [name=\"...\"]>...</figletFont>, <lineBreak/>, or "
+                + "<preserveWhitespace>...</preserveWhitespace> tag. "
+                + "Check for a missing closing tag or an unquoted 'name' attribute. "
+                + "Fragment: \"%s\"",
             found, excerpt(text, index)));
     }
 
@@ -223,4 +223,3 @@ public final class FigletMarkupParser {
     }
 
 }
-
