@@ -301,7 +301,7 @@ Got a bug to fix or a feature to add?
 2. [Fork](https://github.com/spannm/figlet/fork) the repo
 3. Submit a [Pull Request](https://github.com/spannm/figlet/pulls)
 
-*Note: Please ensure your code follows the project's quality standards (Checkstyle and Error Prone are enforced during the build).*
+*Note: Please ensure your code follows the project's quality standards (Checkstyle and Error Prone are enforced during the build). The build also checks the source layout against `build/eclipse-formatter.xml`. If it complains, run `mvn formatter:format`. Eclipse can import the profile directly.*
 
 <div align="center"> ─────────────── </div>
 
