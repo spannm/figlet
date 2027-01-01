@@ -137,6 +137,21 @@
 
         <defaultGoal>clean verify</defaultGoal>
 
+        <!-- modules with resources of their own replace this list and have to repeat it -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>${project.rootDirectory}</directory>
+                <includes>
+                    <include>LICENSE.txt</include>
+                    <include>NOTICE.txt</include>
+                </includes>
+                <targetPath>META-INF</targetPath>
+            </resource>
+        </resources>
+
         <pluginManagement>
 
             <plugins>
