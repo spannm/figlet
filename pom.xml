@@ -193,6 +193,8 @@
                         <failOnViolation>true</failOnViolation>
                         <configLocation>${project.rootDirectory}/build/checkstyle-rules.xml</configLocation>
                         <consoleOutput>true</consoleOutput>
+                        <!-- the resources include the root directory, for the license files -->
+                        <includeResources>false</includeResources>
                         <includeTestSourceDirectory>true</includeTestSourceDirectory>
                         <logViolationsToConsole>true</logViolationsToConsole>
                         <violationSeverity>warning</violationSeverity>
